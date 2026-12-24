@@ -1,0 +1,22 @@
+﻿BASLIK|Müzedeki Kayıp Tablo
+ZORLUK|Orta
+OZET|Şehir Sanat Müzesi'nin ana salonundaki tablo, akşam kapanışı sonrası alarm çalmadan çalındı. Alarm 21:05'te şifreyle kapatılmış. İfadeleri ve delilleri karşılaştırarak suçluyu bul.
+GRAFIK|20:45|21:20
+OLAY|21:03|21:10|Tablo çalındı (Alarm: 21:05)
+DELIL|Alarm Kaydı|Alarm 21:05'te 'R-04' personel koduyla kapatılmış. Bu kod yalnızca teknik ekip ve atölye çalışanlarına tanımlı.
+DELIL|Turnike ve Kamera|Küratör Deniz 20:50'de turnikeden çıkış yaptı. Bekçi Oğuz ise 21:02–21:14 arasında bodrumdaki elektrik panosu kamerasında görünüyor.
+DELIL|Çerçeve ve Koku|Tablo çerçeveden hasarsız sökülmüş. Kenarda tiner kokusu ve yırtık bir mavi eldiven parçası var.
+DELIL|Uzaktan Erişim Kaydı|Sistem kayıtlarına göre Serkan'ın hesabı 21:00–21:15 arasında evdeki IP adresinden sunucu bakımı yapmış.
+DELIL|Kapı Altı Etiketi|Arka çıkış kapısında mavi pudrasız eldiven kutusundan kopmuş 'A-3' damgalı bir etiket bulundu.
+SUPHELI|Deniz Karahan|Küratör|20:50'de turnikeye kartımı okutup çıktım. Alarm şifresini bilsem de 21:05'te müzede değildim.
+SUPHELI|Oğuz Yılmaz|Gece Bekçisi|21:02–21:14 arasında bodrumdaki elektrik panosuyla ilgilendim. Kamera beni çekti, zaten R-04 kodum yok.
+SUPHELI|Serkan Akın|Bilgi İşlem Uzmanı|O akşam müzeye uğramadım. 21:00'den itibaren evden uzaktan sunucu güncellemesi yapıyordum.
+SUPHELI|Ece Taner|Restoratör|21:00'de A-3 atölyesindeki işimi bitirip çıktım. Ana salona hiç girmedim, vernik çözücü ve mavi eldiven de kullanmadım.
+HAREKET|Deniz Karahan|20:45|20:50|Müze içi|Beyan
+HAREKET|Deniz Karahan|20:50|21:20|Turnike çıkışı (müze dışı)|Kayit
+HAREKET|Oğuz Yılmaz|21:02|21:14|Bodrum elektrik panosu|Kayit
+HAREKET|Serkan Akın|21:00|21:15|Evden uzaktan erişim (IP)|Kayit
+HAREKET|Ece Taner|20:45|21:00|A-3 atölyesi|Beyan
+HAREKET|Ece Taner|21:00|21:20|Çıktığını iddia etti|Beyan
+SUCLU|Ece Taner
+COZUM|Deniz 20:50 turnike kaydıyla, Oğuz bodrum kamerasıyla ve Serkan 21:00–21:15 ev IP kaydıyla aklandı. R-04 koduna sahip olup A-3 atölyesinde çalıştığını söyleyen Ece Taner'in 'eldiven kullanmadım' sözü, kapıdaki A-3 etiketli mavi eldiven parçası ve tiner kokusuyla çelişiyor.

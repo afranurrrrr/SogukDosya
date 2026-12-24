@@ -1,0 +1,22 @@
+﻿BASLIK|Botanik Sera Sabotajı
+ZORLUK|Zor
+OZET|Üniversite araştırma serasındaki nadir orkide deneyi, gece 00:10–00:25 arasında ısıtmanın kapatılmasıyla donarak zarar gördü. Zaman çizelgesini ve fiziksel izleri dikkatlice karşılaştır.
+GRAFIK|23:50|00:35
+OLAY|00:10|00:25|Isıtma kapatıldı (Vana: 00:18)
+DELIL|Isıtıcı Günlüğü|Otomasyon kaydına göre ısıtma vanası 00:18'de elle çevrilip kapatılmış.
+DELIL|Avlu Çamuru|Girişte 45 numara çizme izi değil, 37 numara düz tabanlı spor ayakkabı izi var.
+DELIL|Kırık Termostat|Kapağın kenarında koyu yeşil yün ipliği ve hafif turunç/mandalina kokusu tespit edildi.
+DELIL|Vana İzi|Dar köşedeki vana sol el açısıyla çevrilmiş; kolun üzerinde kırmızı pastel tozu lekesi kalmış.
+DELIL|Kart ve Wi-Fi Kaydı|Hakan'ın kartı 00:18'de yan binadaki laboratuvarda okutulmuş; Melis ise 00:15–00:25 arasında kütüphane Wi-Fi ağından rapor yüklemiş.
+DELIL|Çöp Kutusu|Sera kapısındaki çöp kutusunda yeni içilmiş mandalina çayı poşeti ve kırmızı toz bulaşmış bir peçete bulundu.
+SUPHELI|Hakan Demirtaş|Öğretim Üyesi|00:18'de yan binadaki kimya laboratuvarda deney kaydı giriyordum. Seraya inmedim, sağlağım.
+SUPHELI|Melis Gürsoy|Doktora Öğrencisi|00:10–00:30 arasında kütüphanedeydim. 00:19'da rapor dosyasını sistemden yükledim. Ayakkabım 38 numara.
+SUPHELI|Tuna Akbulut|Bahçıvan|00:00'dan itibaren bekçi kulübesindeydim. 45 numara çizme giyerim, sağlağım ve dışarı çıkmadım.
+SUPHELI|Berna Koç|Botanik İllüstratörü|23:55'te ayrıldım. Sol elimle çizim yapıp kırmızı pastel kullanırım, masamda mandalina çayı içerim ama yeşil hırkamı bırakıp gitmedim ve seraya dönmedim.
+HAREKET|Hakan Demirtaş|00:15|00:22|Yan bina lab (kart 00:18)|Kayit
+HAREKET|Melis Gürsoy|00:15|00:25|Kütüphane (Wi-Fi)|Kayit
+HAREKET|Tuna Akbulut|00:00|00:35|Bekçi kulübesi|Beyan
+HAREKET|Berna Koç|23:50|23:55|Sera dışı (ayrılış)|Beyan
+HAREKET|Berna Koç|23:55|00:35|Kampüs dışı (iddia)|Beyan
+SUCLU|Berna Koç
+COZUM|Hakan 00:18 kart kaydıyla, Melis kütüphane Wi-Fi loglarıyla, Tuna ise 45 numara çizme ve sağlak oluşuyla eleniyor. Girişteki 37 numara spor ayakkabı izi, vanadaki sol el baskısı, kırmızı pastel tozu, yeşil yün ipliği ve çöp kutusundaki mandalina çayı poşeti doğrudan Berna Koç'u işaret ediyor.

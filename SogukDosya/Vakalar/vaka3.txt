@@ -1,0 +1,23 @@
+﻿BASLIK|Gece Treni Vakası
+ZORLUK|Zor
+OZET|Gece treninin 4. vagonundaki antika broş, 23:20-23:25 tünel geçişi sırasında çalındı. Dört şüphelinin ifadelerini tüm delillerle dikkatlice eşleştir.
+GRAFIK|23:10|23:35
+OLAY|23:21|23:24|Kutu açılma aralığı (tünel)
+DELIL|Zaman Aralığı|Broşun kutusu yalnızca tüneldeki elektrik kesintisi sırasında, yani 23:21 ile 23:24 arasında açılmış.
+DELIL|Lavanta ve Kâğıt|Kutu kapağının içinde taze lavanta yağı kokusu, beyaz pamuklu eldiven ipliği ve yırtık bir reçete kâğıdı köşesi bulundu.
+DELIL|Yolcu İfadesi|23:22'de beyaz eldivenli biri tuvalete doğru koştu; geçerken kolundaki metal saat kordonu kapıya sürtüp çizildi.
+DELIL|Pencere Kilidi|Dışarıda yağmur yağmasına rağmen 4. vagondaki hiçbir pencerenin dışı ıslanmamış.
+DELIL|Çay Fişi|Yemek görevlisi saat 23:22'de 3. vagonun çay fişini kasa makinesinden kesmiş.
+DELIL|Bilet ve Kapı|Ara kapılar 23:19'dan itibaren kilitliydi; suçu işleyen kişi 4. vagondan çıkmamış.
+SUPHELI|Emre Çelik|Yemek Görevlisi|23:20'den itibaren 3. vagonda çay dağıtıyordum. 23:22'de kestiğim fiş kasa kayıtlarında duruyor.
+SUPHELI|Kaan Öztürk|Koleksiyoncu|Broşa daha önce talip olmuştum ama çalmadım. 23:15'te koridora çıktım, 23:20'de dönüp uyudum. Saatim deri kordonlu ve sağlam.
+SUPHELI|Leyla Vural|Keman Öğretmeni|23:20'de keman kutumu kilitleyip uyudum. Kol saati takmıyorum, eldivenim de yok.
+SUPHELI|Nihan Aksoy|Eczacı|Tünelden beri yerimde oturuyorum. Metal kordonlu saatim ve yanımda yalnızca reçetelerim var; lavanta yağı ve eldiven hiç kullanmam.
+HAREKET|Emre Çelik|23:10|23:21|Mutfak / 3. vagon|Beyan
+HAREKET|Emre Çelik|23:21|23:24|3. vagon kasa fişi (23:22)|Kayit
+HAREKET|Kaan Öztürk|23:15|23:20|Koridor|Beyan
+HAREKET|Kaan Öztürk|23:20|23:35|4. vagon (uyku)|Beyan
+HAREKET|Leyla Vural|23:20|23:35|4. vagon (uyku)|Beyan
+HAREKET|Nihan Aksoy|23:20|23:35|4. vagon (koltuk)|Beyan
+SUCLU|Nihan Aksoy
+COZUM|Emre'yi 23:22 kasa fişi aklar. Kaan'ın deri saati ve Leyla'nın saatsiz oluşu görgü tanığıyla uyuşmaz. Kutudaki reçete kâğıdı köşesi, lavanta yağı kokusu, beyaz eldiven izi ve metal saat kordonu doğrudan eczacı Nihan Aksoy'u işaret ediyor.

@@ -1,0 +1,23 @@
+﻿BASLIK|Kayıp Vasiyetname
+ZORLUK|Uzman
+OZET|Sahil köşkündeki kasa, 22:30–23:00 arasındaki elektrik kesintisinde açıldı ve yeni vasiyetname çalındı. Sahte bir ipucuna dikkat ederek gerçek suçluyu bul.
+GRAFIK|22:10|23:15
+OLAY|22:30|23:00|Elektrik kesintisi ve kasa olayı
+DELIL|Kasa ve Kesinti|Elektrikler 22:30–23:00 arasında kesildi. Kasa bu sürede zorlanmadan şifreyle açılmış ve geri kilitlenmiş.
+DELIL|Kasadaki Kalem|Kasa önünde Avukat Faruk'un dolmakalemi bulundu; fakat hizmet defterinde Faruk'un kalemini 20:30'da salonda unuttuğunu bildirdiği yazılı.
+DELIL|Doğrulanmış Alibiler|Faruk 22:28–23:02 arası merkez bürodan kesintisiz telefon görüşmesi yaptı. Zeynep 22:35–22:55 arası sahil kafesinde kart harcaması yaptı. Aylin ise 22:20–23:05 arası otoyol gişesi kamerasında görüldü.
+DELIL|Jeneratör Şalteri|Yedek jeneratör kesintiden bir dakika önce (22:29) elle kapatılmış. Bu şalterin yerini ve kilidini yalnızca ev sahibi ile kâhya biliyor.
+DELIL|Mutfak Ocağı|Murat kesinti boyunca çorba karıştırdığını söyledi; ancak 23:10'da kontrol edilen tencere ve ocak tamamen soğuktu.
+DELIL|Soba Külleri|Mutfak sobasının küllerinde yeni yanmış vasiyetname mührü ve kasa kilidinde iz bırakmamak için kullanılan yanık pamuklu mutfak bezi bulundu.
+DELIL|Kâhya Anahtarlığı|Hizmet odasındaki yedek jeneratör kilidi yağlı; Murat'ın önlüğünün cebinde aynı makine yağından küçük bir leke bulundu.
+SUPHELI|Faruk Alkan|Avukat|20:30'da köşkten çıktım, dolmakalemimi salonda unutmuşum. 22:28–23:02 arasında büromdan kesintisiz telefon görüşmesindeydim.
+SUPHELI|Zeynep Erdem|Yeğen|22:25'te hava almak için sahil kafesine indim. 22:35–22:55 arasındaki kart slipim ve kafe kamerası beni doğruluyor.
+SUPHELI|Aylin Sözen|Eski Ortak|22:15'te köşkten ayrılıp şehre yola çıktım. 22:20–23:05 arası otoyol gişe kamerası aracımı kaydetti.
+SUPHELI|Murat Sezer|Kâhya|22:30'dan itibaren mutfakta ocak başında çorba karıştırıyordum. Jeneratöre dokunmadım, Faruk'un kalemini de hiç görmedim.
+HAREKET|Faruk Alkan|22:28|23:02|Merkez büro (telefon)|Kayit
+HAREKET|Zeynep Erdem|22:35|22:55|Sahil kafesi (kart/kamera)|Kayit
+HAREKET|Aylin Sözen|22:20|23:05|Otoyol gişesi (kamera)|Kayit
+HAREKET|Murat Sezer|22:10|22:29|Köşk içi|Beyan
+HAREKET|Murat Sezer|22:30|23:10|Mutfak/ocak başı (iddia)|Beyan
+SUCLU|Murat Sezer
+COZUM|Kasa önündeki dolmakalem Murat'ın suçu Faruk'a yıkmak için bıraktığı sahte bir izdir; Faruk 20:30'da kalemini unuttuğunu bildirmiş ve 22:28–23:02 telefon görüşmesiyle aklandı. Zeynep kafe slipiyle, Aylin otoyol kamerasıyla köşkten uzaktaydı. Jeneratörü 22:29'da elle kapatıp sobada vasiyetname mührü ve mutfak bezini yakan, çorba yalanı soğuk ocakla ve önlüğündeki yağ lekesiyle ortaya çıkan kâhya Murat Sezer gerçek suçludur.

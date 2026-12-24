@@ -1,0 +1,19 @@
+﻿BASLIK|Saat Kulesi Vakası
+ZORLUK|Kolay
+OZET|Tarihi Saat Kulesi'nin değerli mekanik saati 22:15 civarında çalındı. Kulede o akşam yalnızca 3 kişi bulunuyordu. İfadeleri ve delilleri karşılaştırarak hırsızı bul.
+GRAFIK|21:40|22:40
+OLAY|22:05|22:15|Hırsızlık (Saat 22:10'da durdu)
+DELIL|Durmuş Saat|Kuledeki bekçi saati boğuşma sırasında yere düşüp tam 22:10'da durmuş.
+DELIL|Çamur İzi|Kule merdivenlerinde yalnızca sağ tabanı aşınmış 42 numara çizme izi var.
+DELIL|Kırık Pencere|Arka pencere dışarıdan girilmiş gibi görünse de cam parçaları dışarıda; pencere içeriden kırılmış.
+DELIL|Bakım Defteri|Kulenin anahtarı saat 21:50'de bakım görevlisine teslim edilmiş.
+SUPHELI|Kemal Demir|Bekçi|22:00'da kulenin önünde çay içiyordum, yukarı hiç çıkmadım. Ayakkabı numaram 44.
+SUPHELI|Mert Kaya|Bakım Görevlisi|21:50'de anahtarı aldım ama 22:00'da işimi bitirip çıktım. Eski sakatlığım yüzünden sağ ayağım hafif aksar, ayakkabım 42 numara.
+SUPHELI|Selin Aras|Fotoğrafçı|22:30'da geldim, kule zaten karanlıktı. İçeriye hiç girmedim.
+HAREKET|Kemal Demir|21:40|22:40|Kule önü (çay)|Beyan
+HAREKET|Mert Kaya|21:50|21:54|Anahtar teslimi|Kayit
+HAREKET|Mert Kaya|21:54|22:00|Kule içi (bakım)|Beyan
+HAREKET|Mert Kaya|22:00|22:40|Ayrıldığını iddia etti|Beyan
+HAREKET|Selin Aras|22:30|22:40|Kule dışı (karanlıktı)|Beyan
+SUCLU|Mert Kaya
+COZUM|Anahtarı 21:50'de alan Mert Kaya içerideydi. Pencereyi dışarıdan hırsız girmiş gibi göstermek için içeriden kırdı. 22:10'da duran saat 22:00'da çıktığı yalanını, sağ tabanı aşınmış 42 numara iz ise doğrudan onu ele veriyor.

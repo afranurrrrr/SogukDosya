@@ -1,0 +1,20 @@
+﻿BASLIK|Kilitli Ofis Vakası
+ZORLUK|Orta
+OZET|Bir yazılım şirketinin 5. katındaki ofis kilitli bulundu ve yeni proje diski kasadan çalındı. Kamera ve kart kayıtlarını inceleyip yalan söyleyeni tespit et.
+GRAFIK|19:35|20:05
+OLAY|19:49|19:58|Disk hırsızlığı (Yedek kart: 19:51)
+DELIL|Kart ve Kamera|Ofis kapısı 19:40'ta Defne'nin kartıyla açıldı. Otopark kamerası Defne'nin 19:48'de binadan çıktığını gösteriyor.
+DELIL|Klima Kanalı|Tavan havalandırma kapağı gevşek ama içindeki kalın toz tabakasına hiç dokunulmamış.
+DELIL|Sıcak Kahve|Masanın üstündeki yarım kahve saat 20:00'da hâlâ sıcaktı; yani biri ofisten dakikalar önce çıkmış.
+DELIL|Yedek Kart|5. kat yedek kartı saat 19:51'de güvenlik kulübesinden manuel olarak sessize alınıp kullanılmış.
+DELIL|Çöp Kutusu|Ofisin hemen dışındaki çöp kutusunda taze yırtılmış bir nöbet çizelgesi parçası bulundu.
+SUPHELI|Defne Yılmaz|Proje Müdürü|19:40'ta dosya almak için girdim, 19:45'te çıktım ve kapıyı kilitledim. 19:48'de otoparktan ayrıldım.
+SUPHELI|Tarık Şahin|Güvenlik Görevlisi|19:55'te devriyede baktım içeride kimse yoktu. Kulübeden hiç ayrılmadım, yedek karta da kimse dokunmadı.
+SUPHELI|Burak Aydın|IT Uzmanı|19:52'de 2. kattaki sunucu odasında şifre sıfırlıyordum, kamera beni orada çekti. 5. kata çıkmadım.
+HAREKET|Defne Yılmaz|19:40|19:45|5. kat ofis (dosya)|Beyan
+HAREKET|Defne Yılmaz|19:48|20:05|Otopark çıkışı (kamera)|Kayit
+HAREKET|Tarık Şahin|19:35|19:55|Güvenlik kulübesi|Beyan
+HAREKET|Tarık Şahin|19:55|20:00|5. kat devriye|Beyan
+HAREKET|Burak Aydın|19:51|19:54|2. kat sunucu (kamera)|Kayit
+SUCLU|Tarık Şahin
+COZUM|Defne 19:48'de binadan çıkmış, Burak ise 19:52'de 2. kat kamerasındadır. Tozlu klima kanalından kimse girmediğine göre ofise 19:51'de sessize alınan yedek kartla yalnızca güvenlik görevlisi Tarık Şahin girmiş olabilir; hâlâ sıcak olan kahve ve yırtık nöbet çizelgesi bunu doğruluyor.
