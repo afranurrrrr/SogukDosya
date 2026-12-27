@@ -9,7 +9,7 @@ namespace SogukDosya
     {
         static string baglantiYolu = "Data Source=" + Application.StartupPath + "\\sogukdosya.db;Version=3;Foreign Keys=True;";
 
-        // Program ilk acildiginda tablolar yoksa olusturur
+        
         public static void VeritabaniHazirla()
         {
             using (SQLiteConnection baglanti = new SQLiteConnection(baglantiYolu))
@@ -40,7 +40,7 @@ namespace SogukDosya
             }
         }
 
-        // Ayni kullanici adi daha once alinmis mi kontrol eder
+        
         public static bool KullaniciVarMi(string kullaniciAdi)
         {
             using (SQLiteConnection baglanti = new SQLiteConnection(baglantiYolu))
@@ -56,7 +56,7 @@ namespace SogukDosya
             }
         }
 
-        // Yeni kullanici kaydi ekler
+        
         public static void KullaniciKaydet(string kullaniciAdi, string sifre)
         {
             using (SQLiteConnection baglanti = new SQLiteConnection(baglantiYolu))
@@ -72,7 +72,7 @@ namespace SogukDosya
             }
         }
 
-        // Giris dogruysa kullanici Id dondurur, yanlissa -1 dondurur
+        
         public static int GirisKontrol(string kullaniciAdi, string sifre)
         {
             using (SQLiteConnection baglanti = new SQLiteConnection(baglantiYolu))
@@ -97,7 +97,7 @@ namespace SogukDosya
             }
         }
 
-        // Oyun bitince puani kaydeder
+        
         public static void SkorKaydet(int kullaniciId, int vakaNo, int puan, bool basariliMi, int kalanHak)
         {
             using (SQLiteConnection baglanti = new SQLiteConnection(baglantiYolu))
@@ -122,7 +122,7 @@ namespace SogukDosya
             }
         }
 
-        // Giris yapan kisinin eski skorlarini tablo olarak getirir
+        
         public static DataTable KullaniciSkorlariniGetir(int kullaniciId)
         {
             DataTable dt = new DataTable();
@@ -143,7 +143,7 @@ namespace SogukDosya
             return dt;
         }
 
-        // Liderlik tablosu ve grafik icin toplam puanlari getirir
+        
         public static DataTable LiderlikTablosuGetir()
         {
             DataTable dt = new DataTable();

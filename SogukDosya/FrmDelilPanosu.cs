@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace SogukDosya
 {
@@ -20,7 +21,7 @@ namespace SogukDosya
         string gercekSuclu = "";
         string cozumMetni = "";
 
-        // Delil ve supheli bilgileri
+        
         List<string> delilBasliklari = new List<string>();
         List<string> delilDetaylari = new List<string>();
         List<bool> delilAcildi = new List<bool>();
@@ -28,7 +29,7 @@ namespace SogukDosya
         List<string> supheliMeslekleri = new List<string>();
         List<string> supheliIfadeleri = new List<string>();
 
-        // Saatlik hareket grafigi verileri
+        
         int grafikBaslangicDk = 0;
         int grafikBitisDk = 60;
         bool geceYarisiGeciyor = false;
@@ -38,7 +39,7 @@ namespace SogukDosya
         List<HareketKaydi> hareketKayitlari = new List<HareketKaydi>();
 
         int kalanHak = 2;
-        int kalanDelilHak = -1; // -1 = sinirsiz ucretsiz
+        int kalanDelilHak = -1; 
         int ekDelilCeza = 0;
         int ekDelilSayisi = 0;
         int toplamCeza = 0;
@@ -46,7 +47,7 @@ namespace SogukDosya
         bool zatenCozuldu = false;
         bool listeGuncelleniyor = false;
 
-        // Rapor disa aktarma bilgileri
+        
         int kayitliEnYuksekPuan = 0;
         int sonTabanPuan = 0;
         int sonHizBonusu = 0;
@@ -54,9 +55,10 @@ namespace SogukDosya
         string sonSecilenSuclu = "";
         string sonDurumYazisi = "";
 
-        // Kodla eklenen alt butonlar (Designer.cs'ye dokunmadan)
+        
         Button btnGrafik;
         Button btnRaporKaydet;
+        Form acikGrafikForm;
 
         Timer sureTimer = new Timer();
         int gecenSaniye = 0;
@@ -69,7 +71,7 @@ namespace SogukDosya
             public int BaslangicDk;
             public int BitisDk;
             public string Konum;
-            public string Tur; // "Kayit" veya "Beyan"
+            public string Tur; 
         }
 
         public FrmDelilPanosu()
@@ -87,7 +89,6 @@ namespace SogukDosya
 
         private void FrmDelilPanosu_Load(object sender, EventArgs e)
         {
-            this.DoubleBuffered = true;
             EkButonlariHazirla();
 
             if (seciliVakaNo == 0)
@@ -115,12 +116,10 @@ namespace SogukDosya
 
         private void EkButonlariHazirla()
         {
-            // Ust durum yazisini genislet (Delil hakki/ceza + Sure birlikte sigsin)
             lblDurum.Location = new Point(380, 44);
             lblDurum.Size = new Size(490, 22);
             lblDurum.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
 
-            // Alt buton duzeni
             btnGeriDon.Location = new Point(30, 488);
             btnGeriDon.Size = new Size(150, 36);
             btnGeriDon.Text = "← VAKA ARŞİVİ";
@@ -253,14 +252,6 @@ namespace SogukDosya
             return dk;
         }
 
-        private string DakikadanSaate(int toplamDk)
-        {
-            int gunIci = toplamDk % 1440;
-            int sa = gunIci / 60;
-            int dk = gunIci % 60;
-            return sa.ToString("00") + ":" + dk.ToString("00");
-        }
-
         private void DurumMetniniGuncelle()
         {
             if (oyunBitti)
@@ -324,8 +315,9 @@ namespace SogukDosya
         private void pnlKutu_Paint(object sender, PaintEventArgs e)
         {
             Panel kutu = (Panel)sender;
-            Color sari = Color.FromArgb(218, 165, 32);
-            ControlPaint.DrawBorder(e.Graphics, kutu.ClientRectangle, sari, ButtonBorderStyle.Solid);
+            Pen kalem = new Pen(Color.FromArgb(218, 165, 32));
+            e.Graphics.DrawRectangle(kalem, 0, 0, kutu.Width - 1, kutu.Height - 1);
+            kalem.Dispose();
         }
 
         private bool VakayiYukle()
@@ -435,7 +427,6 @@ namespace SogukDosya
                 }
             }
 
-            // Seviyeye gore ucretsiz delil hakki ve ek delil cezasi
             if (vakaZorluk == "Kolay")
             {
                 kalanDelilHak = -1;
@@ -468,7 +459,9 @@ namespace SogukDosya
             for (int i = 0; i < delilBasliklari.Count; i++)
             {
                 delilAcildi.Add(bastanAcik);
-                string onek = bastanAcik ? "" : "[Kilitli] ";
+                string onek = "";
+                if (!bastanAcik)
+                    onek = "[Kilitli] ";
                 lstDeliller.Items.Add(onek + delilBasliklari[i]);
             }
             listeGuncelleniyor = false;
@@ -506,7 +499,6 @@ namespace SogukDosya
 
             int sira = lstDeliller.SelectedIndex;
 
-            // Kilitli delil ise ucretsiz hak veya puan karsiligi ac
             if (!delilAcildi[sira] && !oyunBitti && !zatenCozuldu)
             {
                 if (kalanDelilHak > 0)
@@ -640,8 +632,15 @@ namespace SogukDosya
 
                 sonTabanPuan = TabanPuanBul();
                 sonHizBonusu = HizBonusuHesapla(gecenSaniye);
-                int hamToplam = Math.Max(0, sonTabanPuan + sonHizBonusu - toplamCeza);
-                sonKazanilanPuan = (kalanHak == 1) ? (hamToplam / 2) : hamToplam;
+                int hamToplam = sonTabanPuan + sonHizBonusu - toplamCeza;
+                if (hamToplam < 0)
+                    hamToplam = 0;
+
+                if (kalanHak == 1)
+                    sonKazanilanPuan = hamToplam / 2;
+                else
+                    sonKazanilanPuan = hamToplam;
+
                 sonDurumYazisi = "Vaka Çözüldü";
 
                 string sureYazisi = SureyiFormatla(gecenSaniye);
@@ -748,7 +747,7 @@ namespace SogukDosya
             }
         }
 
-        // Suphelilerin saatlik hareket grafigini yeni pencerede gosterir
+        
         private void btnGrafik_Click(object sender, EventArgs e)
         {
             if (hareketKayitlari.Count == 0)
@@ -757,149 +756,129 @@ namespace SogukDosya
                 return;
             }
 
-            Form frmGrafik = new Form();
-            frmGrafik.Text = "Saatlik Hareket Grafiği - Vaka #" + seciliVakaNo;
-            frmGrafik.BackColor = Color.FromArgb(20, 22, 26);
-            frmGrafik.ClientSize = new Size(820, 490);
-            frmGrafik.FormBorderStyle = FormBorderStyle.FixedSingle;
-            frmGrafik.MaximizeBox = false;
-            frmGrafik.MinimizeBox = false;
-            frmGrafik.StartPosition = FormStartPosition.CenterParent;
+            acikGrafikForm = new Form();
+            acikGrafikForm.Text = "Saatlik Hareket Grafiği - Vaka #" + seciliVakaNo;
+            acikGrafikForm.BackColor = Color.FromArgb(20, 22, 26);
+            acikGrafikForm.ClientSize = new Size(820, 490);
+            acikGrafikForm.FormBorderStyle = FormBorderStyle.FixedSingle;
+            acikGrafikForm.MaximizeBox = false;
+            acikGrafikForm.MinimizeBox = false;
+            acikGrafikForm.StartPosition = FormStartPosition.CenterParent;
 
             Label lblGBaslik = new Label();
             lblGBaslik.AutoSize = true;
             lblGBaslik.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblGBaslik.ForeColor = Color.FromArgb(240, 240, 240);
             lblGBaslik.Location = new Point(24, 16);
-            lblGBaslik.Text = "SAATLİK HAREKET GRAFİĞİ  —  " + vakaBaslik;
-            frmGrafik.Controls.Add(lblGBaslik);
+            lblGBaslik.Text = "HAREKET SÜRE GRAFİĞİ  —  " + vakaBaslik;
+            acikGrafikForm.Controls.Add(lblGBaslik);
 
             Label lblLejant = new Label();
             lblLejant.AutoSize = true;
             lblLejant.Font = new Font("Segoe UI", 8.75F, FontStyle.Regular);
             lblLejant.ForeColor = Color.FromArgb(180, 185, 195);
             lblLejant.Location = new Point(26, 44);
-            lblLejant.Text = "Kırmızı alan: Olay aralığı (" + olayAciklama + ")   |   Turuncu: Şüpheli beyanı   |   Yeşil: Doğrulanmış kayıt";
-            frmGrafik.Controls.Add(lblLejant);
+            lblLejant.Text = "Olay aralığı: " + olayAciklama + "  |  Saat detayları aşağıdaki listededir.";
+            acikGrafikForm.Controls.Add(lblLejant);
 
-            Panel pnlGrafik = new Panel();
-            pnlGrafik.BackColor = Color.FromArgb(28, 31, 38);
-            pnlGrafik.Location = new Point(24, 72);
-            pnlGrafik.Size = new Size(772, 250);
-            pnlGrafik.Paint += delegate (object s, PaintEventArgs pe)
+            Chart chartHareket = new Chart();
+            chartHareket.Name = "chartHareket";
+            chartHareket.BackColor = Color.FromArgb(28, 31, 38);
+            chartHareket.BorderlineColor = Color.FromArgb(218, 165, 32);
+            chartHareket.BorderlineDashStyle = ChartDashStyle.Solid;
+            chartHareket.BorderlineWidth = 1;
+            chartHareket.Location = new Point(24, 72);
+            chartHareket.Size = new Size(772, 250);
+
+            ChartArea alan = new ChartArea("HareketAlani");
+            alan.BackColor = Color.FromArgb(35, 38, 45);
+            alan.AxisX.LabelStyle.ForeColor = Color.FromArgb(235, 238, 245);
+            alan.AxisX.LineColor = Color.FromArgb(90, 96, 110);
+            alan.AxisX.MajorGrid.Enabled = false;
+            alan.AxisX.Interval = 1;
+
+            alan.AxisY.LabelStyle.ForeColor = Color.FromArgb(190, 195, 205);
+            alan.AxisY.LineColor = Color.FromArgb(90, 96, 110);
+            alan.AxisY.MajorGrid.LineColor = Color.FromArgb(55, 60, 70);
+            alan.AxisY.Title = "Dakika";
+            alan.AxisY.TitleForeColor = Color.FromArgb(190, 195, 205);
+            alan.AxisY.Minimum = 0;
+
+            chartHareket.ChartAreas.Clear();
+            chartHareket.ChartAreas.Add(alan);
+
+            Legend legend = new Legend("HareketLegend");
+            legend.BackColor = Color.FromArgb(28, 31, 38);
+            legend.ForeColor = Color.FromArgb(225, 228, 235);
+            legend.Docking = Docking.Bottom;
+            chartHareket.Legends.Clear();
+            chartHareket.Legends.Add(legend);
+            chartHareket.Titles.Clear();
+
+            Series seriKayit = new Series("Doğrulanmış Kayıt (dk)");
+            seriKayit.ChartArea = "HareketAlani";
+            seriKayit.Legend = "HareketLegend";
+            seriKayit.Color = Color.FromArgb(100, 200, 130);
+            seriKayit.IsValueShownAsLabel = true;
+            seriKayit.LabelForeColor = Color.FromArgb(240, 240, 240);
+
+            Series seriBeyan = new Series("Şüpheli Beyanı (dk)");
+            seriBeyan.ChartArea = "HareketAlani";
+            seriBeyan.Legend = "HareketLegend";
+            seriBeyan.Color = Color.FromArgb(218, 165, 32);
+            seriBeyan.IsValueShownAsLabel = true;
+            seriBeyan.LabelForeColor = Color.FromArgb(240, 240, 240);
+
+            int maxSure = 0;
+
+            for (int i = 0; i < supheliAdlari.Count; i++)
             {
-                Graphics g = pe.Graphics;
-                g.Clear(pnlGrafik.BackColor);
+                string ad = supheliAdlari[i];
+                int kayitDk = 0;
+                int beyanDk = 0;
 
-                int solAlan = 150;
-                int sagAlan = 24;
-                int ustAlan = 36;
-                int altAlan = 18;
-                int grafikG = pnlGrafik.Width - solAlan - sagAlan;
-                int grafikY = pnlGrafik.Height - ustAlan - altAlan;
-
-                int toplamDk = grafikBitisDk - grafikBaslangicDk;
-                if (toplamDk <= 0)
-                    toplamDk = 60;
-
-                int adim = (toplamDk <= 45) ? 5 : 10;
-
-                using (Pen izgaraPen = new Pen(Color.FromArgb(52, 57, 68), 1))
-                using (Font saatFont = new Font("Segoe UI", 8F, FontStyle.Regular))
-                using (Font isimFont = new Font("Segoe UI", 9F, FontStyle.Bold))
-                using (Font barFont = new Font("Segoe UI", 7.5F, FontStyle.Regular))
-                using (SolidBrush griYazi = new SolidBrush(Color.FromArgb(185, 190, 200)))
-                using (SolidBrush beyazYazi = new SolidBrush(Color.FromArgb(240, 240, 240)))
-                using (SolidBrush koyuYazi = new SolidBrush(Color.FromArgb(20, 22, 26)))
+                for (int j = 0; j < hareketKayitlari.Count; j++)
                 {
-                    for (int dk = grafikBaslangicDk; dk <= grafikBitisDk; dk += adim)
-                    {
-                        float oran = (float)(dk - grafikBaslangicDk) / toplamDk;
-                        int x = solAlan + (int)(oran * grafikG);
-                        g.DrawLine(izgaraPen, x, ustAlan, x, ustAlan + grafikY);
+                    HareketKaydi hk = hareketKayitlari[j];
+                    if (hk.SupheliAdi != ad)
+                        continue;
 
-                        string saatYazi = DakikadanSaate(dk);
-                        g.DrawString(saatYazi, saatFont, griYazi, x - 14, 14);
-                    }
+                    int hBas = hk.BaslangicDk;
+                    if (hBas < grafikBaslangicDk)
+                        hBas = grafikBaslangicDk;
 
-                    if (olayBaslangicDk >= 0 && olayBitisDk > olayBaslangicDk)
-                    {
-                        int oBas = Math.Max(grafikBaslangicDk, olayBaslangicDk);
-                        int oBit = Math.Min(grafikBitisDk, olayBitisDk);
-                        if (oBit > oBas)
-                        {
-                            int ox1 = solAlan + (int)(((float)(oBas - grafikBaslangicDk) / toplamDk) * grafikG);
-                            int ox2 = solAlan + (int)(((float)(oBit - grafikBaslangicDk) / toplamDk) * grafikG);
+                    int hBit = hk.BitisDk;
+                    if (hBit > grafikBitisDk)
+                        hBit = grafikBitisDk;
 
-                            using (SolidBrush olayFirca = new SolidBrush(Color.FromArgb(60, 220, 70, 70)))
-                            using (Pen olayPen = new Pen(Color.FromArgb(210, 90, 90), 1))
-                            using (SolidBrush olayYazi = new SolidBrush(Color.FromArgb(245, 140, 140)))
-                            {
-                                g.FillRectangle(olayFirca, ox1, ustAlan, ox2 - ox1, grafikY);
-                                g.DrawLine(olayPen, ox1, ustAlan, ox1, ustAlan + grafikY);
-                                g.DrawLine(olayPen, ox2, ustAlan, ox2, ustAlan + grafikY);
-                                g.DrawString("OLAY", barFont, olayYazi, ox1 + 3, ustAlan + 2);
-                            }
-                        }
-                    }
+                    if (hBit <= hBas)
+                        continue;
 
-                    int satirSayisi = supheliAdlari.Count;
-                    if (satirSayisi > 0)
-                    {
-                        int satirYukseklik = grafikY / satirSayisi;
-                        for (int i = 0; i < satirSayisi; i++)
-                        {
-                            int rowY = ustAlan + i * satirYukseklik;
-                            g.DrawLine(izgaraPen, 10, rowY, pnlGrafik.Width - sagAlan, rowY);
-
-                            string ad = supheliAdlari[i];
-                            g.DrawString(ad, isimFont, beyazYazi, 12, rowY + (satirYukseklik / 2) - 8);
-
-                            int barY = rowY + Math.Max(8, (satirYukseklik - 24) / 2);
-                            int barH = Math.Min(24, satirYukseklik - 14);
-
-                            for (int j = 0; j < hareketKayitlari.Count; j++)
-                            {
-                                HareketKaydi hk = hareketKayitlari[j];
-                                if (hk.SupheliAdi != ad)
-                                    continue;
-
-                                int hBas = Math.Max(grafikBaslangicDk, hk.BaslangicDk);
-                                int hBit = Math.Min(grafikBitisDk, hk.BitisDk);
-                                if (hBit <= hBas)
-                                    continue;
-
-                                int bx1 = solAlan + (int)(((float)(hBas - grafikBaslangicDk) / toplamDk) * grafikG);
-                                int bx2 = solAlan + (int)(((float)(hBit - grafikBaslangicDk) / toplamDk) * grafikG);
-                                int bw = Math.Max(6, bx2 - bx1);
-
-                                bool kayitMi = (hk.Tur == "Kayit");
-                                Color dolgu = kayitMi ? Color.FromArgb(62, 160, 110) : Color.FromArgb(204, 155, 42);
-                                Color kenar = kayitMi ? Color.FromArgb(120, 225, 165) : Color.FromArgb(245, 205, 95);
-
-                                using (SolidBrush barFirca = new SolidBrush(dolgu))
-                                using (Pen barPen = new Pen(kenar, 1))
-                                {
-                                    Rectangle rect = new Rectangle(bx1, barY, bw, barH);
-                                    g.FillRectangle(barFirca, rect);
-                                    g.DrawRectangle(barPen, rect);
-
-                                    if (bw >= 48)
-                                    {
-                                        RectangleF metinAlani = new RectangleF(bx1 + 3, barY + 4, bw - 6, barH - 4);
-                                        g.DrawString(hk.Konum, barFont, koyuYazi, metinAlani);
-                                    }
-                                }
-                            }
-                        }
-
-                        g.DrawLine(izgaraPen, 10, ustAlan + grafikY, pnlGrafik.Width - sagAlan, ustAlan + grafikY);
-                    }
+                    int sure = hBit - hBas;
+                    if (hk.Tur == "Kayit")
+                        kayitDk = kayitDk + sure;
+                    else
+                        beyanDk = beyanDk + sure;
                 }
 
-                ControlPaint.DrawBorder(g, pnlGrafik.ClientRectangle, Color.FromArgb(218, 165, 32), ButtonBorderStyle.Solid);
-            };
-            frmGrafik.Controls.Add(pnlGrafik);
+                if (kayitDk > maxSure)
+                    maxSure = kayitDk;
+                if (beyanDk > maxSure)
+                    maxSure = beyanDk;
+
+                seriKayit.Points.AddXY(ad, kayitDk);
+                seriBeyan.Points.AddXY(ad, beyanDk);
+            }
+
+            if (maxSure == 0)
+                alan.AxisY.Maximum = 30;
+            else
+                alan.AxisY.Maximum = maxSure + 10;
+
+            chartHareket.Series.Clear();
+            chartHareket.Series.Add(seriKayit);
+            chartHareket.Series.Add(seriBeyan);
+            acikGrafikForm.Controls.Add(chartHareket);
 
             TextBox txtListe = new TextBox();
             txtListe.BackColor = Color.FromArgb(28, 31, 38);
@@ -912,15 +891,18 @@ namespace SogukDosya
             txtListe.ScrollBars = ScrollBars.Vertical;
             txtListe.Size = new Size(772, 100);
 
-            StringBuilder sb = new StringBuilder();
+            string listeMetni = "";
             for (int i = 0; i < hareketKayitlari.Count; i++)
             {
                 HareketKaydi hk = hareketKayitlari[i];
-                string turYazi = (hk.Tur == "Kayit") ? "Kayıt" : "Beyan";
-                sb.AppendLine(hk.SupheliAdi + "  |  " + hk.BaslangicSaat + " - " + hk.BitisSaat + "  |  " + hk.Konum + "  [" + turYazi + "]");
+                string turYazi = "Beyan";
+                if (hk.Tur == "Kayit")
+                    turYazi = "Kayıt";
+
+                listeMetni = listeMetni + hk.SupheliAdi + "  |  " + hk.BaslangicSaat + " - " + hk.BitisSaat + "  |  " + hk.Konum + "  [" + turYazi + "]\r\n";
             }
-            txtListe.Text = sb.ToString();
-            frmGrafik.Controls.Add(txtListe);
+            txtListe.Text = listeMetni;
+            acikGrafikForm.Controls.Add(txtListe);
 
             Button btnGKapat = new Button();
             btnGKapat.BackColor = Color.FromArgb(218, 165, 32);
@@ -933,14 +915,21 @@ namespace SogukDosya
             btnGKapat.Size = new Size(140, 34);
             btnGKapat.Text = "KAPAT";
             btnGKapat.UseVisualStyleBackColor = false;
-            btnGKapat.Click += delegate { frmGrafik.Close(); };
-            frmGrafik.Controls.Add(btnGKapat);
+            btnGKapat.Click += btnGrafikKapat_Click;
+            acikGrafikForm.Controls.Add(btnGKapat);
 
-            frmGrafik.ShowDialog(this);
-            frmGrafik.Dispose();
+            acikGrafikForm.ShowDialog(this);
+            acikGrafikForm.Dispose();
+            acikGrafikForm = null;
         }
 
-        // Vaka raporunu .txt dosyasi olarak bilgisayara kaydeder
+        private void btnGrafikKapat_Click(object sender, EventArgs e)
+        {
+            if (acikGrafikForm != null)
+                acikGrafikForm.Close();
+        }
+
+        
         private void btnRaporKaydet_Click(object sender, EventArgs e)
         {
             if (!oyunBitti && !zatenCozuldu)
@@ -957,63 +946,64 @@ namespace SogukDosya
             if (sfd.ShowDialog() != DialogResult.OK)
                 return;
 
-            StringBuilder r = new StringBuilder();
-            r.AppendLine("==========================================");
-            r.AppendLine("          SOĞUK DOSYA - VAKA RAPORU");
-            r.AppendLine("==========================================");
-            r.AppendLine("Tarih           : " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"));
-            r.AppendLine("Dedektif        : " + aktifKullaniciAdi);
-            r.AppendLine("Vaka            : #" + seciliVakaNo + " - " + vakaBaslik);
-            r.AppendLine("Zorluk          : " + vakaZorluk);
+            string r = "";
+            r = r + "==========================================\r\n";
+            r = r + "          SOĞUK DOSYA - VAKA RAPORU\r\n";
+            r = r + "==========================================\r\n";
+            r = r + "Tarih           : " + DateTime.Now.ToString("dd.MM.yyyy HH:mm") + "\r\n";
+            r = r + "Dedektif        : " + aktifKullaniciAdi + "\r\n";
+            r = r + "Vaka            : #" + seciliVakaNo + " - " + vakaBaslik + "\r\n";
+            r = r + "Zorluk          : " + vakaZorluk + "\r\n";
 
             if (zatenCozuldu && sonDurumYazisi == "")
             {
-                r.AppendLine("Sonuç           : Daha Önce Çözüldü (İnceleme Modu)");
-                r.AppendLine("Kayıtlı Puan    : " + kayitliEnYuksekPuan);
+                r = r + "Sonuç           : Daha Önce Çözüldü (İnceleme Modu)\r\n";
+                r = r + "Kayıtlı Puan    : " + kayitliEnYuksekPuan + "\r\n";
             }
             else
             {
-                r.AppendLine("Sonuç           : " + sonDurumYazisi);
-                r.AppendLine("Seçilen Şüpheli : " + sonSecilenSuclu);
-                r.AppendLine("Geçen Süre      : " + SureyiFormatla(gecenSaniye));
-                r.AppendLine("Taban Puan      : " + sonTabanPuan);
-                r.AppendLine("Hız Bonusu      : +" + sonHizBonusu);
-                r.AppendLine("Ek Delil Cezası : -" + toplamCeza + " (" + ekDelilSayisi + " ek delil)");
-                r.AppendLine("Kazanılan Puan  : " + (zatenCozuldu ? 0 : sonKazanilanPuan));
+                int yazilacakPuan = sonKazanilanPuan;
+                if (zatenCozuldu)
+                    yazilacakPuan = 0;
+
+                r = r + "Sonuç           : " + sonDurumYazisi + "\r\n";
+                r = r + "Seçilen Şüpheli : " + sonSecilenSuclu + "\r\n";
+                r = r + "Geçen Süre      : " + SureyiFormatla(gecenSaniye) + "\r\n";
+                r = r + "Taban Puan      : " + sonTabanPuan + "\r\n";
+                r = r + "Hız Bonusu      : +" + sonHizBonusu + "\r\n";
+                r = r + "Ek Delil Cezası : -" + toplamCeza + " (" + ekDelilSayisi + " ek delil)\r\n";
+                r = r + "Kazanılan Puan  : " + yazilacakPuan + "\r\n";
             }
 
-            r.AppendLine("Gerçek Suçlu    : " + gercekSuclu);
-            r.AppendLine();
-            r.AppendLine("--- OLAY ÖZETİ ---");
-            r.AppendLine(vakaOzet);
-            r.AppendLine();
-            r.AppendLine("--- ÇÖZÜM ---");
-            r.AppendLine(cozumMetni);
-            r.AppendLine();
-            r.AppendLine("--- DELİLLER (" + delilBasliklari.Count + ") ---");
+            r = r + "Gerçek Suçlu    : " + gercekSuclu + "\r\n\r\n";
+            r = r + "--- OLAY ÖZETİ ---\r\n";
+            r = r + vakaOzet + "\r\n\r\n";
+            r = r + "--- ÇÖZÜM ---\r\n";
+            r = r + cozumMetni + "\r\n\r\n";
+            r = r + "--- DELİLLER (" + delilBasliklari.Count + ") ---\r\n";
             for (int i = 0; i < delilBasliklari.Count; i++)
-                r.AppendLine((i + 1) + ". " + delilBasliklari[i] + ": " + delilDetaylari[i]);
+                r = r + (i + 1) + ". " + delilBasliklari[i] + ": " + delilDetaylari[i] + "\r\n";
 
-            r.AppendLine();
-            r.AppendLine("--- ŞÜPHELİ İFADELERİ ---");
+            r = r + "\r\n--- ŞÜPHELİ İFADELERİ ---\r\n";
             for (int i = 0; i < supheliAdlari.Count; i++)
-                r.AppendLine("- " + supheliAdlari[i] + " (" + supheliMeslekleri[i] + "): " + supheliIfadeleri[i]);
+                r = r + "- " + supheliAdlari[i] + " (" + supheliMeslekleri[i] + "): " + supheliIfadeleri[i] + "\r\n";
 
-            r.AppendLine();
-            r.AppendLine("--- SAATLİK HAREKET KAYITLARI ---");
+            r = r + "\r\n--- SAATLİK HAREKET KAYITLARI ---\r\n";
             if (olayAciklama != "")
-                r.AppendLine("Olay Aralığı: " + olayAciklama);
+                r = r + "Olay Aralığı: " + olayAciklama + "\r\n";
 
             for (int i = 0; i < hareketKayitlari.Count; i++)
             {
                 HareketKaydi hk = hareketKayitlari[i];
-                string turYazi = (hk.Tur == "Kayit") ? "Kayıt" : "Beyan";
-                r.AppendLine("- " + hk.SupheliAdi + " | " + hk.BaslangicSaat + "-" + hk.BitisSaat + " | " + hk.Konum + " [" + turYazi + "]");
+                string turYazi = "Beyan";
+                if (hk.Tur == "Kayit")
+                    turYazi = "Kayıt";
+                r = r + "- " + hk.SupheliAdi + " | " + hk.BaslangicSaat + "-" + hk.BitisSaat + " | " + hk.Konum + " [" + turYazi + "]\r\n";
             }
 
             try
             {
-                File.WriteAllText(sfd.FileName, r.ToString(), Encoding.UTF8);
+                File.WriteAllText(sfd.FileName, r, Encoding.UTF8);
                 MessageBox.Show("Vaka raporu kaydedildi:\n" + sfd.FileName, "Rapor Kaydedildi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)

@@ -15,7 +15,9 @@ namespace SogukDosya
 
         Panel pnlGrafik;
         Label lblGrafikBaslik;
+        Label lblDurumBaslik;
         Chart chartLiderlik;
+        Chart chartDurum;
         Button btnDisaAktar;
 
         public FrmRapor()
@@ -32,7 +34,6 @@ namespace SogukDosya
 
         private void FrmRapor_Load(object sender, EventArgs e)
         {
-            this.DoubleBuffered = true;
             GrafikVeDuzenHazirla();
             TablolariHazirla();
             VerileriYukle();
@@ -40,7 +41,6 @@ namespace SogukDosya
 
         private void GrafikVeDuzenHazirla()
         {
-            // Ekrana rahat sigacak sekilde tablolarin yuksekligini kisaltip alta Chart ekler
             this.ClientSize = new Size(900, 578);
             this.CenterToScreen();
 
@@ -58,12 +58,13 @@ namespace SogukDosya
                 pnlGrafik.Size = new Size(840, 212);
                 pnlGrafik.Paint += new PaintEventHandler(this.pnlKutu_Paint);
 
+                // Sol Chart: Toplam puanlar
                 lblGrafikBaslik = new Label();
                 lblGrafikBaslik.AutoSize = true;
                 lblGrafikBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
                 lblGrafikBaslik.ForeColor = Color.FromArgb(218, 165, 32);
                 lblGrafikBaslik.Location = new Point(12, 8);
-                lblGrafikBaslik.Text = "DEDEKTİFLERİN TOPLAM PUAN GRAFİĞİ  (Yeşil: Sen  |  Sarı: Diğer Dedektifler)";
+                lblGrafikBaslik.Text = "TOPLAM PUAN GRAFİĞİ  (Yeşil: Sen  |  Sarı: Diğer)";
                 pnlGrafik.Controls.Add(lblGrafikBaslik);
 
                 chartLiderlik = new Chart();
@@ -71,22 +72,18 @@ namespace SogukDosya
                 chartLiderlik.BackColor = Color.FromArgb(28, 31, 38);
                 chartLiderlik.BorderlineWidth = 0;
                 chartLiderlik.Location = new Point(12, 28);
-                chartLiderlik.Size = new Size(816, 174);
+                chartLiderlik.Size = new Size(510, 174);
 
                 ChartArea alan = new ChartArea("AnaAlan");
                 alan.BackColor = Color.FromArgb(35, 38, 45);
                 alan.AxisX.LabelStyle.ForeColor = Color.FromArgb(225, 228, 235);
-                alan.AxisX.LabelStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
                 alan.AxisX.LineColor = Color.FromArgb(90, 96, 110);
                 alan.AxisX.MajorGrid.Enabled = false;
-                alan.AxisX.MajorTickMark.LineColor = Color.FromArgb(90, 96, 110);
                 alan.AxisX.Interval = 1;
 
                 alan.AxisY.LabelStyle.ForeColor = Color.FromArgb(185, 190, 200);
-                alan.AxisY.LabelStyle.Font = new Font("Segoe UI", 8F, FontStyle.Regular);
                 alan.AxisY.LineColor = Color.FromArgb(90, 96, 110);
                 alan.AxisY.MajorGrid.LineColor = Color.FromArgb(55, 60, 70);
-                alan.AxisY.MajorTickMark.LineColor = Color.FromArgb(90, 96, 110);
                 alan.AxisY.Minimum = 0;
 
                 chartLiderlik.ChartAreas.Clear();
@@ -96,18 +93,56 @@ namespace SogukDosya
 
                 Series seri = new Series("Toplam Puan");
                 seri.ChartArea = "AnaAlan";
-                seri.ChartType = SeriesChartType.Column;
                 seri.IsValueShownAsLabel = true;
                 seri.LabelForeColor = Color.FromArgb(240, 240, 240);
-                seri.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
                 seri.Color = Color.FromArgb(218, 165, 32);
-                seri.ToolTip = "#VALX: #VALY puan";
-                seri["PointWidth"] = "0.5";
 
                 chartLiderlik.Series.Clear();
                 chartLiderlik.Series.Add(seri);
-
                 pnlGrafik.Controls.Add(chartLiderlik);
+
+                
+                lblDurumBaslik = new Label();
+                lblDurumBaslik.AutoSize = true;
+                lblDurumBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                lblDurumBaslik.ForeColor = Color.FromArgb(218, 165, 32);
+                lblDurumBaslik.Location = new Point(540, 8);
+                lblDurumBaslik.Text = "VAKA SONUÇ SAYILARI";
+                pnlGrafik.Controls.Add(lblDurumBaslik);
+
+                chartDurum = new Chart();
+                chartDurum.Name = "chartDurum";
+                chartDurum.BackColor = Color.FromArgb(28, 31, 38);
+                chartDurum.BorderlineWidth = 0;
+                chartDurum.Location = new Point(538, 28);
+                chartDurum.Size = new Size(290, 174);
+
+                ChartArea durumAlan = new ChartArea("DurumAlan");
+                durumAlan.BackColor = Color.FromArgb(35, 38, 45);
+                durumAlan.AxisX.LabelStyle.ForeColor = Color.FromArgb(225, 228, 235);
+                durumAlan.AxisX.LineColor = Color.FromArgb(90, 96, 110);
+                durumAlan.AxisX.MajorGrid.Enabled = false;
+                durumAlan.AxisX.Interval = 1;
+
+                durumAlan.AxisY.LabelStyle.ForeColor = Color.FromArgb(185, 190, 200);
+                durumAlan.AxisY.LineColor = Color.FromArgb(90, 96, 110);
+                durumAlan.AxisY.MajorGrid.LineColor = Color.FromArgb(55, 60, 70);
+                durumAlan.AxisY.Minimum = 0;
+
+                chartDurum.ChartAreas.Clear();
+                chartDurum.ChartAreas.Add(durumAlan);
+                chartDurum.Legends.Clear();
+                chartDurum.Titles.Clear();
+
+                Series seriDurum = new Series("Durum");
+                seriDurum.ChartArea = "DurumAlan";
+                seriDurum.IsValueShownAsLabel = true;
+                seriDurum.LabelForeColor = Color.FromArgb(240, 240, 240);
+
+                chartDurum.Series.Clear();
+                chartDurum.Series.Add(seriDurum);
+                pnlGrafik.Controls.Add(chartDurum);
+
                 this.Controls.Add(pnlGrafik);
             }
 
@@ -139,8 +174,9 @@ namespace SogukDosya
         private void pnlKutu_Paint(object sender, PaintEventArgs e)
         {
             Panel kutu = (Panel)sender;
-            Color sari = Color.FromArgb(218, 165, 32);
-            ControlPaint.DrawBorder(e.Graphics, kutu.ClientRectangle, sari, ButtonBorderStyle.Solid);
+            Pen kalem = new Pen(Color.FromArgb(218, 165, 32));
+            e.Graphics.DrawRectangle(kalem, 0, 0, kutu.Width - 1, kutu.Height - 1);
+            kalem.Dispose();
         }
 
         private void TablolariHazirla()
@@ -226,11 +262,23 @@ namespace SogukDosya
             dgvLiderlik.Rows.Clear();
 
             Series seri = null;
-            if (chartLiderlik != null && chartLiderlik.Series.IndexOf("Toplam Puan") >= 0)
+            if (chartLiderlik != null)
             {
                 seri = chartLiderlik.Series["Toplam Puan"];
                 seri.Points.Clear();
             }
+
+            Series seriDurum = null;
+            if (chartDurum != null)
+            {
+                seriDurum = chartDurum.Series["Durum"];
+                seriDurum.Points.Clear();
+            }
+
+            int kendiCozulen = 0;
+            int kendiBasarisiz = 0;
+            int genelCozulen = 0;
+            int genelBasarisiz = 0;
 
             try
             {
@@ -238,7 +286,6 @@ namespace SogukDosya
                 {
                     DataTable benimDt = Veritabani.KullaniciSkorlariniGetir(aktifKullaniciId);
                     int toplamPuan = 0;
-                    int cozulenSayisi = 0;
 
                     for (int i = 0; i < benimDt.Rows.Count; i++)
                     {
@@ -249,10 +296,18 @@ namespace SogukDosya
                         int kalanHak = Convert.ToInt32(satir["KalanHak"]);
                         string tarih = satir["Tarih"].ToString();
 
-                        string durumYazisi = (basarili == 1) ? "Çözüldü" : "Başarısız";
-                        toplamPuan = toplamPuan + puan;
+                        string durumYazisi = "Başarısız";
                         if (basarili == 1)
-                            cozulenSayisi = cozulenSayisi + 1;
+                        {
+                            durumYazisi = "Çözüldü";
+                            kendiCozulen = kendiCozulen + 1;
+                        }
+                        else
+                        {
+                            kendiBasarisiz = kendiBasarisiz + 1;
+                        }
+
+                        toplamPuan = toplamPuan + puan;
 
                         int sIndex = dgvBenimSkorlar.Rows.Add("Vaka #" + vakaNo, puan, durumYazisi, kalanHak, tarih);
 
@@ -263,7 +318,7 @@ namespace SogukDosya
                     }
 
                     lblKendiBaslik.Text = "GEÇMİŞ OYUNLARIM (" + benimDt.Rows.Count + ")";
-                    lblOzetBilgi.Text = "Dedektif: " + aktifKullaniciAdi + "  |  Toplam: " + toplamPuan + " Puan  |  Çözülen: " + cozulenSayisi;
+                    lblOzetBilgi.Text = "Dedektif: " + aktifKullaniciAdi + "  |  Toplam: " + toplamPuan + " Puan  |  Çözülen: " + kendiCozulen;
                 }
                 else
                 {
@@ -279,9 +334,25 @@ namespace SogukDosya
                     DataRow satir = liderDt.Rows[i];
                     int sira = i + 1;
                     string ad = satir["KullaniciAdi"].ToString();
-                    int liderPuan = (satir["ToplamPuan"] == DBNull.Value) ? 0 : Convert.ToInt32(satir["ToplamPuan"]);
-                    int cozulen = (satir["CozulenVaka"] == DBNull.Value) ? 0 : Convert.ToInt32(satir["CozulenVaka"]);
-                    int oyunSayisi = (satir["ToplamOyun"] == DBNull.Value) ? 0 : Convert.ToInt32(satir["ToplamOyun"]);
+
+                    int liderPuan = 0;
+                    if (satir["ToplamPuan"] != DBNull.Value)
+                        liderPuan = Convert.ToInt32(satir["ToplamPuan"]);
+
+                    int cozulen = 0;
+                    if (satir["CozulenVaka"] != DBNull.Value)
+                        cozulen = Convert.ToInt32(satir["CozulenVaka"]);
+
+                    int oyunSayisi = 0;
+                    if (satir["ToplamOyun"] != DBNull.Value)
+                        oyunSayisi = Convert.ToInt32(satir["ToplamOyun"]);
+
+                    int basarisizSayi = oyunSayisi - cozulen;
+                    if (basarisizSayi < 0)
+                        basarisizSayi = 0;
+
+                    genelCozulen = genelCozulen + cozulen;
+                    genelBasarisiz = genelBasarisiz + basarisizSayi;
 
                     if (liderPuan > enYuksekPuan)
                         enYuksekPuan = liderPuan;
@@ -312,16 +383,67 @@ namespace SogukDosya
                 {
                     if (liderDt.Rows.Count == 0)
                     {
-                        lblGrafikBaslik.Text = "DEDEKTİFLERİN TOPLAM PUAN GRAFİĞİ  (Henüz skor kaydı yok)";
+                        lblGrafikBaslik.Text = "TOPLAM PUAN GRAFİĞİ  (Henüz skor kaydı yok)";
+                        chartLiderlik.ChartAreas["AnaAlan"].AxisY.Maximum = 100;
+                    }
+                    else if (enYuksekPuan == 0)
+                    {
+                        lblGrafikBaslik.Text = "TOPLAM PUAN GRAFİĞİ  (Yeşil: Sen  |  Sarı: Diğer)";
                         chartLiderlik.ChartAreas["AnaAlan"].AxisY.Maximum = 100;
                     }
                     else
                     {
-                        lblGrafikBaslik.Text = "DEDEKTİFLERİN TOPLAM PUAN GRAFİĞİ  (Yeşil: Sen  |  Sarı: Diğer Dedektifler)";
-                        if (enYuksekPuan == 0)
-                            chartLiderlik.ChartAreas["AnaAlan"].AxisY.Maximum = 100;
+                        lblGrafikBaslik.Text = "TOPLAM PUAN GRAFİĞİ  (Yeşil: Sen  |  Sarı: Diğer)";
+                        chartLiderlik.ChartAreas["AnaAlan"].AxisY.Maximum = enYuksekPuan + 50;
+                    }
+                }
+
+                if (seriDurum != null && chartDurum != null)
+                {
+                    int gosterCozulen = genelCozulen;
+                    int gosterBasarisiz = genelBasarisiz;
+
+                    if (aktifKullaniciId > 0)
+                    {
+                        gosterCozulen = kendiCozulen;
+                        gosterBasarisiz = kendiBasarisiz;
+                        lblDurumBaslik.Text = "VAKA SONUÇ SAYILARIM";
+                    }
+                    else
+                    {
+                        lblDurumBaslik.Text = "GENEL VAKA SONUÇLARI";
+                    }
+
+                    ChartArea durumAlan = chartDurum.ChartAreas["DurumAlan"];
+
+                    if (gosterCozulen == 0 && gosterBasarisiz == 0)
+                    {
+                        int pBos = seriDurum.Points.AddXY("Kayıt Yok", 0);
+                        seriDurum.Points[pBos].Color = Color.FromArgb(70, 75, 85);
+                        durumAlan.AxisY.Maximum = 5;
+                        durumAlan.AxisY.Interval = 1;
+                    }
+                    else
+                    {
+                        int pCoz = seriDurum.Points.AddXY("Çözüldü", gosterCozulen);
+                        seriDurum.Points[pCoz].Color = Color.FromArgb(100, 200, 130);
+
+                        int pBas = seriDurum.Points.AddXY("Başarısız", gosterBasarisiz);
+                        seriDurum.Points[pBas].Color = Color.FromArgb(220, 100, 100);
+
+                        int maxDurum = gosterCozulen;
+                        if (gosterBasarisiz > maxDurum)
+                            maxDurum = gosterBasarisiz;
+
+                        int ustSinir = maxDurum + 1;
+                        if (ustSinir < 2)
+                            ustSinir = 2;
+
+                        durumAlan.AxisY.Maximum = ustSinir;
+                        if (ustSinir <= 10)
+                            durumAlan.AxisY.Interval = 1;
                         else
-                            chartLiderlik.ChartAreas["AnaAlan"].AxisY.Maximum = double.NaN;
+                            durumAlan.AxisY.Interval = 0;
                     }
                 }
 
@@ -345,46 +467,46 @@ namespace SogukDosya
             if (sfd.ShowDialog() != DialogResult.OK)
                 return;
 
-            StringBuilder r = new StringBuilder();
-            r.AppendLine("==========================================");
-            r.AppendLine("     SOĞUK DOSYA - GENEL SKOR RAPORU");
-            r.AppendLine("==========================================");
-            r.AppendLine("Tarih: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"));
+            string r = "";
+            r = r + "==========================================\r\n";
+            r = r + "     SOĞUK DOSYA - GENEL SKOR RAPORU\r\n";
+            r = r + "==========================================\r\n";
+            r = r + "Tarih: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm") + "\r\n";
             if (aktifKullaniciAdi != "")
-                r.AppendLine("Dedektif: " + aktifKullaniciAdi);
-            r.AppendLine();
+                r = r + "Dedektif: " + aktifKullaniciAdi + "\r\n";
+            r = r + "\r\n";
 
             if (aktifKullaniciId > 0)
             {
-                r.AppendLine("--- GEÇMİŞ OYUNLARIM ---");
+                r = r + "--- GEÇMİŞ OYUNLARIM ---\r\n";
                 for (int i = 0; i < dgvBenimSkorlar.Rows.Count; i++)
                 {
                     DataGridViewRow satir = dgvBenimSkorlar.Rows[i];
-                    r.AppendLine(
+                    r = r +
                         satir.Cells[0].Value + " | Puan: " +
                         satir.Cells[1].Value + " | " +
                         satir.Cells[2].Value + " | Kalan Hak: " +
                         satir.Cells[3].Value + " | " +
-                        satir.Cells[4].Value);
+                        satir.Cells[4].Value + "\r\n";
                 }
-                r.AppendLine();
+                r = r + "\r\n";
             }
 
-            r.AppendLine("--- TÜM DEDEKTİFLER SIRALAMASI ---");
+            r = r + "--- TÜM DEDEKTİFLER SIRALAMASI ---\r\n";
             for (int i = 0; i < dgvLiderlik.Rows.Count; i++)
             {
                 DataGridViewRow satir = dgvLiderlik.Rows[i];
-                r.AppendLine(
+                r = r +
                     satir.Cells[0].Value + " " +
                     satir.Cells[1].Value + " | Toplam Puan: " +
                     satir.Cells[2].Value + " | Çözülen: " +
                     satir.Cells[3].Value + " | Oyun: " +
-                    satir.Cells[4].Value);
+                    satir.Cells[4].Value + "\r\n";
             }
 
             try
             {
-                File.WriteAllText(sfd.FileName, r.ToString(), Encoding.UTF8);
+                File.WriteAllText(sfd.FileName, r, Encoding.UTF8);
                 MessageBox.Show("Genel skor raporu kaydedildi:\n" + sfd.FileName, "Rapor Kaydedildi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)

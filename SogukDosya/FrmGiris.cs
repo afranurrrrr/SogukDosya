@@ -12,10 +12,10 @@ namespace SogukDosya
 
         private void FrmGiris_Load(object sender, EventArgs e)
         {
-            // Sifre noktali gorunsun ve Enter tusuna basinca giris yapsin
+            
             txtSifre.UseSystemPasswordChar = true;
             this.AcceptButton = btnGiris;
-            this.DoubleBuffered = true;
+            
         }
 
         private void btnGiris_Click(object sender, EventArgs e)
@@ -41,7 +41,7 @@ namespace SogukDosya
                 }
                 else
                 {
-                    // Giris basarili: Vaka Arsivi ekranini ac
+                    
                     FrmVakaArsivi arsiv = new FrmVakaArsivi(id, kullaniciAdi);
                     arsiv.Show();
                     this.Hide();

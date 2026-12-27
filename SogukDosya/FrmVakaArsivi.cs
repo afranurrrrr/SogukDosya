@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace SogukDosya
@@ -10,7 +11,9 @@ namespace SogukDosya
         int aktifKullaniciId;
         string aktifKullaniciAdi;
 
-        // 1..6 numarali vakalarin cozulme durumu ve en yuksek puani
+        PictureBox pbLogo;
+
+        
         bool[] cozulduMu = new bool[7];
         int[] vakaPuan = new int[7];
 
@@ -24,15 +27,51 @@ namespace SogukDosya
             InitializeComponent();
             aktifKullaniciId = kullaniciId;
             aktifKullaniciAdi = kullaniciAdi;
-
             OyuncuBilgisiniGuncelle();
-            this.DoubleBuffered = true;
         }
 
         private void FrmVakaArsivi_Load(object sender, EventArgs e)
         {
+            LogoYukle();
             OyuncuBilgisiniGuncelle();
-            this.DoubleBuffered = true;
+        }
+
+        
+        private void LogoYukle()
+        {
+            if (pbLogo != null)
+                return;
+
+            string pngYolu = Path.Combine(Application.StartupPath, "Vakalar", "logo.png");
+            string jpgYolu = Path.Combine(Application.StartupPath, "Vakalar", "logo.jpg");
+            string secilenYol = "";
+
+            if (File.Exists(pngYolu))
+                secilenYol = pngYolu;
+            else if (File.Exists(jpgYolu))
+                secilenYol = jpgYolu;
+
+            if (secilenYol != "")
+            {
+                try
+                {
+                    pbLogo = new PictureBox();
+                    pbLogo.Name = "pbLogo";
+                    pbLogo.BackColor = Color.Transparent;
+                    pbLogo.Location = new Point(30, 34);
+                    pbLogo.Size = new Size(48, 48);
+                    pbLogo.SizeMode = PictureBoxSizeMode.Zoom;
+                    pbLogo.Image = Image.FromFile(secilenYol);
+                    this.Controls.Add(pbLogo);
+
+                    lblUstBaslik.Location = new Point(90, 34);
+                    lblBaslik.Location = new Point(87, 50);
+                }
+                catch
+                {
+                    
+                }
+            }
         }
 
         private void OyuncuBilgisiniGuncelle()
@@ -110,8 +149,9 @@ namespace SogukDosya
         private void pnlVaka_Paint(object sender, PaintEventArgs e)
         {
             Panel seciliPanel = (Panel)sender;
-            Color sari = Color.FromArgb(218, 165, 32);
-            ControlPaint.DrawBorder(e.Graphics, seciliPanel.ClientRectangle, sari, ButtonBorderStyle.Solid);
+            Pen kalem = new Pen(Color.FromArgb(218, 165, 32));
+            e.Graphics.DrawRectangle(kalem, 0, 0, seciliPanel.Width - 1, seciliPanel.Height - 1);
+            kalem.Dispose();
         }
 
         private void VakaAc(int vakaNo)
@@ -199,7 +239,7 @@ namespace SogukDosya
                 "SOĞUK DOSYA - NASIL OYNANIR?\n\n" +
                 "1. Arşivdeki 6 vakadan birini seçip 'DOSYAYI AÇ' butonuna basın.\n" +
                 "2. Tüm şüpheli ifadeleri ve 'SAATLİK GRAFİK' baştan açıktır.\n" +
-                "3. İlerleyen seviyelerde delil sayısı artar; ücretsiz delil hakkı bitince puan karşılığı ek delil açabilirsiniz.\n" +
+                "3. İlerleyen seviyelerde 4 ücretsiz delilden sonrası ödül puanından düşülerek açılır.\n" +
                 "4. Hızlı çözüm ek hız bonusu kazandırır; her vakadan bir kez puan alınır.\n" +
                 "5. Oyun sonunda 'RAPORU KAYDET' ile vaka raporunu .txt olarak kaydedebilirsiniz.",
                 "Nasıl Oynanır?",

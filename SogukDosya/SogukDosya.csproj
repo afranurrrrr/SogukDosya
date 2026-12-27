@@ -123,6 +123,9 @@
     <None Include="Resources\Gemini_Generated_Image_3a0fae12fd641ec3.jpeg" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Vakalar\logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Vakalar\vaka1.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
